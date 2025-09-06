@@ -12,6 +12,8 @@ class Carro{
         float valor;
         float km_rodados;
         string combustivel = "";
+        static int contadorCarros;
+
 
         void setMarca(string marca){
             this->marca = marca;
@@ -71,6 +73,13 @@ class Carro{
         }
     
     public:
+        Carro(){
+            this->contadorCarros++;
+        }
+        ~Carro(){
+            this->contadorCarros--;
+        }
+        
         void cadastrarCarro(string marca, string modelo, int ano_fabrica, int ano_modelo, float valor, float km_rodados,
         string combustivel){
             setMarca(marca);
@@ -133,4 +142,10 @@ class Carro{
             cout << getKmRodados()<< "\n";
             cout << getCombustivel()<< "\n";
         }
+
+        static int getContador() {
+            return contadorCarros;
+        }
 };
+
+int Carro::contadorCarros = 0;

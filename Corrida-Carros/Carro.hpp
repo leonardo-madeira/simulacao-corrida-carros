@@ -12,6 +12,7 @@ class Carro{
         float velocidade_atual;
         float aceleracao;
         float distancia_percorrida;
+        static int contadorCarros;
     
     public:
 
@@ -22,7 +23,18 @@ class Carro{
 
         }
 
-        Carro() {}
+        Carro() {
+            this->numero_identificacao = 0;
+            this->marca = "";
+            this->modelo = "";
+            this->nome_piloto = "";
+            this->potencia_motor = 0.0;
+            this->velocidade_atual = 0.0;
+            this->aceleracao = 0.0;
+            this->distancia_percorrida = 0.0;
+            this->contadorCarros++;
+            cout << "Carro criado! Total de carros: " << contadorCarros << endl;
+        }
 
         Carro(int id, string m, string mod, string piloto,
                  float potencia, float vel, float acel, float dist)
@@ -33,8 +45,17 @@ class Carro{
                 potencia_motor(potencia), 
                 velocidade_atual(vel), 
                 aceleracao(acel), 
-                distancia_percorrida(dist) 
-{}
+                distancia_percorrida(dist) {}
+        
+        ~Carro(){
+            this->numero_identificacao = 0;
+            this->marca = "";
+            this->modelo = "";
+            this->nome_piloto = "";
+            this->potencia_motor = 0.0;
+            this->velocidade_atual = 0.0;
+            this->aceleracao = 0.0;
+        }
 
         int getNumeroIdentificacao() const { return numero_identificacao; }
         string getMarca() const { return marca; }
@@ -47,3 +68,5 @@ class Carro{
 
 
 };
+
+int Carro::contadorCarros = 0;

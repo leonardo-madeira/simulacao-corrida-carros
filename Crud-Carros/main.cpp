@@ -26,6 +26,7 @@ void cadastrarCarros(Carro* carro, int inicio, int quantidade){
         float km_rodados;
         string combustivel;
 
+
         
         for(int i = 0; i < quantidade; i++){
             int idx = inicio + i;
@@ -53,9 +54,11 @@ void exibirMenu(){
     cout << " ----- ESCOLHA A OPCAO DESEJADA ----- " << "\n";
     cout << "1 - Cadastrar Carro" << "\n";
     cout << "2 - Exibir carro pelo indice" << "\n";
-    cout << "3 - Exibir todos os carros" << "\n";
-    cout << "4 - Limpar dados de um carro pelo indice" << "\n";
-    cout << "5 - Limpar todos os cadastros" << "\n";
+    cout << "3 - Exibir quantidade de carros cadastrados" << "\n";
+    cout << "4 - Exibir todos os carros" << "\n";
+    cout << "5 - Limpar dados de um carro pelo indice" << "\n";
+    cout << "6 - Limpar todos os cadastros" << "\n";
+    
     cout << "0 - Sair do programa" << "\n";
 
 }
@@ -98,9 +101,11 @@ int main(){
             }else{
                 printf("Nao existem carros cadastrados.\n");
             }
-            
-            
+
         }else if(opcao == 3){
+            cout << "Quantidade de carros: "<< Carro::getContador() << "\n";
+
+        }else if(opcao == 4){
             if(carros != nullptr){
                 for(int i = 0; i < tamanho_atual; i++){
                 carros[i].exibirInfomacoes();
@@ -110,7 +115,7 @@ int main(){
                 printf("Nao existem carros cadastrados.\n");
             }
 
-        }else if(opcao == 4){
+        }else if(opcao == 5){
             if(carros != nullptr){
 
                 int idx;
@@ -130,7 +135,7 @@ int main(){
             }else{
                 printf("Nao existem carros cadastrados.\n");
             }
-        }else if(opcao == 5){
+        }else if(opcao == 6){
             if(carros != nullptr){
                 cout << "Limpando todos os cadastros!" << "\n";
                 delete[] carros;
